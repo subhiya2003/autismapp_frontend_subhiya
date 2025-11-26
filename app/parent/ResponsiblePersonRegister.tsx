@@ -15,7 +15,7 @@ import {
     View,
 } from 'react-native';
 
-export default function IndividualRegister() {
+export default function ResponsiblePersonRegister() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -23,7 +23,7 @@ export default function IndividualRegister() {
   const handleRegister = () => {
        if (!email.trim() || !password || !confirmPassword) {
           Alert.alert('Başarılı', 'Kayıt işlemi başarılı (örnek).', [
-          { text: 'Tamam', onPress: () => router.push('/IndividualLogin') },
+          { text: 'Tamam', onPress: () => router.push('/individual/IndividualLogin') },
         ]);
         }
     if (password !== confirmPassword) {
@@ -50,12 +50,12 @@ export default function IndividualRegister() {
                         accessibilityRole="button"
                       >
                         <Image
-                          source={require('../assets/images/chevron_backward.png')}
+                          source={require('../../assets/images/chevron_backward.png')}
                           style={styles.backIcon}
                           resizeMode="contain"
                         />
                       </Pressable>
-        <Image source={require('../assets/images/logoindividual.png')} style={styles.LogoStyle} />
+        <Image source={require('../../assets/images/logoindividual.png')} style={styles.LogoStyle} />
 
         <Text style={styles.IndividualText}>Bireysel Kayıt Oluştur</Text>
 

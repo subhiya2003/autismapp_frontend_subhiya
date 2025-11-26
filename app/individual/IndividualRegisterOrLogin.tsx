@@ -8,12 +8,12 @@ export default function IndividualRegisterOrLogin() {
   const router = useRouter();
   const handleRegister = () => {
     // Kayıt sayfasına yönlendir
-    router.push('/IndividualRegister');
+    router.push('/individual/IndividualRegister');
   };
 
   const handleLogin = () => {
     // Giriş yap sayfasına yönlendirme
-    router.push('/IndividualLogin');
+    router.push('/individual/IndividualLogin');
   };
 
   const handleGoBack = () => {
@@ -32,17 +32,17 @@ export default function IndividualRegisterOrLogin() {
                 accessibilityRole="button"
               >
                 <Image
-                  source={require('../assets/images/chevron_backward.png')}
+                  source={require('../../assets/images/chevron_backward.png')}
                   style={styles.backIcon}
                   resizeMode="contain"
                 />
               </Pressable>
       {/* Üst kısım - Logo ve görsel */}
-      <Image source={require('../assets/images/logoindividual.png')} style={styles.LogoStyle} />
+      <Image source={require('../../assets/images/logoindividual.png')} style={styles.LogoStyle} />
      
         {/* Arka plan şekilleri */}
     
-        <Image source={require('../assets/images/individualRegisterOrLogin.png')} style={styles.IndividualImage} />
+        <Image source={require('../../assets/images/individualRegisterOrLogin.png')} style={styles.IndividualImage} />
          <Text style={styles.IndividualText}>Bireysel</Text>
          <Pressable style={styles.Register} onPress={handleRegister}>
            <Text style={styles.RegisterText}>Kaydol</Text>

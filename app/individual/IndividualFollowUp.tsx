@@ -5,14 +5,16 @@ import TaskForm from '@/components/TaskForm';
 import TopQuarterCircle from '@/components/TopQuarterCircle';
 import dayjs from 'dayjs';
 import 'dayjs/locale/tr';
+import { router } from 'expo-router';
 import React, { useCallback, useMemo, useState } from 'react';
-import { FlatList, Modal, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Modal, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Avatar } from 'react-native-paper';
 dayjs.locale('tr');
 
-export default function IndividualFollowUp7() {
+export default function IndividualFollowUp() {
   const [selectedDate, setSelectedDate] = useState(dayjs().format('YYYY-MM-DD'));
   const [headerDate, setHeaderDate] = useState(() => dayjs(selectedDate));
- const [taskFormVisible, setTaskFormVisible] = useState(false);
+  const [taskFormVisible, setTaskFormVisible] = useState(false);
   const [selectedAnim, setSelectedAnim] = useState<string | null>(null);
   const events = useMemo(
     () => [
@@ -25,7 +27,7 @@ export default function IndividualFollowUp7() {
 
   const openTaskForm = () => setTaskFormVisible(true);
   const closeTaskForm = () => setTaskFormVisible(false);
-   const handleTaskSubmit = (data: {
+  const handleTaskSubmit = (data: {
     title: string;
 
     details: string;
@@ -37,7 +39,7 @@ export default function IndividualFollowUp7() {
   }) => {
     console.log('[New Task]', data);
     // burada gönderilen veriyi state'e ekleyebilir veya API çağrısı yapabilirsiniz
-   closeTaskForm();
+    closeTaskForm();
   };
 
   const selectedEvents = events.filter(e => e.date === selectedDate);
@@ -57,10 +59,18 @@ export default function IndividualFollowUp7() {
     setHeaderDate(monthDate);
   }, []);
 
+  const openProfile = () => {
+    console.log('Open profile'); // replace with navigation (router.push or navigation.navigate)
+    router.push('/Profile');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
-           <TopQuarterCircle style={styles.TopQuarterCircle} />
+      <TopQuarterCircle style={styles.TopQuarterCircle} />
       <View style={styles.headerWrap}>
+        <Pressable onPress={openProfile} style={styles.profileBtn}>
+          <Avatar.Image size={40} source={require('../../assets/images/icon.png')} />
+        </Pressable>
         <Text style={styles.title}>
           <Text style={styles.monthText}>{headerDate.format('MMMM').toUpperCase()} </Text>
           <Text style={styles.yearText}>{headerDate.format('YYYY')}</Text>
@@ -88,7 +98,7 @@ export default function IndividualFollowUp7() {
       <View style={styles.PlusButton}>
         <PlusButton style={styles.PlusButton} onPress={openTaskForm} />
       </View>
-     <Modal
+      <Modal
         visible={taskFormVisible}
         animationType="slide"
         transparent
@@ -99,44 +109,50 @@ export default function IndividualFollowUp7() {
             <TaskForm
               onClose={closeTaskForm}
               onSubmit={handleTaskSubmit}
-              selectedAnim={selectedAnim}/>
+              selectedAnim={selectedAnim} />
           </View>
         </View>
-  </Modal>
-         <BottomQuarterCircle style={styles.BottomQuarterCircle} />
+      </Modal>
+      <BottomQuarterCircle style={styles.BottomQuarterCircle} />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff'},
-  headerWrap: { paddingTop: 12, paddingHorizontal: 16, alignItems: 'center', marginTop: 24,position:'relative',left:-80,bottom:-50 },
+  container: { flex: 1, backgroundColor: '#fff' },
+  profileBtn: {
+    position: 'absolute',
+    right: 16,
+    top: 6,
+    zIndex: 20,
+  },
+  headerWrap: { paddingTop: 12, paddingHorizontal: 16, alignItems: 'center', marginTop: 24, position: 'relative', left: -80, bottom: -50 },
   title: { fontFamily: 'Roboto', fontSize: 35, fontWeight: '700', textTransform: 'uppercase' },
   monthText: { color: '#4B297E' },
   yearText: { color: '#474463' },
-  listContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 60 ,marginTop:150},
+  listContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 60, marginTop: 150 },
   card: { backgroundColor: '#F6F0FA', borderLeftWidth: 6, borderLeftColor: '#7B4FA0', borderRadius: 12, padding: 12, marginBottom: 10 },
   time: { color: '#7B4FA0', fontWeight: '600', marginBottom: 6 },
   cardTitle: { color: '#3E216E', fontWeight: '700' },
   empty: { textAlign: 'center', color: '#888', marginTop: 20 },
-    TopQuarterCircle: {
+  TopQuarterCircle: {
     position: 'absolute',
     left: -40,
     top: 0,
   },
-    BottomQuarterCircle: {
+  BottomQuarterCircle: {
     position: 'absolute',
     right: -40,
     bottom: 0,
   },
-    PlusButton: {
-    zIndex:10,
+  PlusButton: {
+    zIndex: 10,
     position: 'absolute',
     bottom: 20,
     right: 10,
   },
 
-    overlay: {
+  overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-end',

@@ -1,41 +1,38 @@
 import BottomQuarterCircle from "@/components/BottomQuarterCircle";
 import TopQuarterCircle from "@/components/TopQuarterCircle";
-import { useRouter } from 'expo-router';
+import { router } from "expo-router";
 import React, { useState } from 'react';
 import {
-    Alert,
-    Image,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
-export default function IndividualLogin() {
-  const router = useRouter();
+export default function IndividualRegister() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  const handleLogin = () => {
-    if (!email.trim() || !password) {
-        Alert.alert('Başarılı', 'Giriş başarılı.', [
-      { text: 'Tamam', onPress: () => router.push('/IndividualFollowUp7') },
-    ]);
+  const handleRegister = () => {
+       if (!email.trim() || !password || !confirmPassword) {
+          Alert.alert('Başarılı', 'Kayıt işlemi başarılı (örnek).', [
+          { text: 'Tamam', onPress: () => router.push('/individual/IndividualLogin') },
+        ]);
+        }
+    if (password !== confirmPassword) {
+      Alert.alert('Hata', 'Şifreler eşleşmiyor.');
       return;
     }
-
-    // TODO: burada gerçek kimlik doğrulamayı yapın (API çağrısı vb.)
-    console.log('Giriş bilgileri', { email });
-
-    // Başarılıysa ana sayfaya (ör. IndividualHome) yönlendir
-    Alert.alert('Başarılı', 'Giriş başarılı.', [
-      { text: 'Tamam', onPress: () => router.push('/IndividualFollowUp7') },
-    ]);
+    // Kayıt işlemi burada yapılacak
+    console.log('Kayıt bilgileri', { email, password });
+    Alert.alert('Başarılı', 'Kayıt işlemi başarılı (örnek).');
   };
 
   return (
@@ -46,21 +43,21 @@ export default function IndividualLogin() {
     >
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <TopQuarterCircle style={styles.TopQuarterCircle} />
-           <Pressable
-                                style={styles.backButton}
-                                onPress={() => router.back()}
-                                accessibilityLabel="Geri Dön"
-                                accessibilityRole="button"
-                              >
-                                <Image
-                                  source={require('../assets/images/chevron_backward.png')}
-                                  style={styles.backIcon}
-                                  resizeMode="contain"
-                                />
-                              </Pressable>
-        <Image source={require('../assets/images/logoindividual.png')} style={styles.LogoStyle} />
+         <Pressable
+                        style={styles.backButton}
+                        onPress={() => router.back()}
+                        accessibilityLabel="Geri Dön"
+                        accessibilityRole="button"
+                      >
+                        <Image
+                          source={require('../../assets/images/chevron_backward.png')}
+                          style={styles.backIcon}
+                          resizeMode="contain"
+                        />
+                      </Pressable>
+        <Image source={require('../../assets/images/logoindividual.png')} style={styles.LogoStyle} />
 
-        <Text style={styles.IndividualText}>Bireysel Giriş Yap</Text>
+        <Text style={styles.IndividualText}>Bireysel Kayıt Oluştur</Text>
 
         <View style={styles.form}>
           <TextInput
@@ -85,10 +82,18 @@ export default function IndividualLogin() {
             textContentType="password"
           />
 
-       
+          <TextInput
+            style={styles.input}
+            placeholder="Şifreyi tekrar girin"
+            secureTextEntry
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            placeholderTextColor="#999"
+            textContentType="password"
+          />
 
-          <Pressable style={styles.Register} onPress={handleLogin} accessibilityRole="button">
-            <Text style={styles.RegisterText}>Giriş Yap</Text>
+          <Pressable style={styles.Register} onPress={handleRegister} accessibilityRole="button">
+            <Text style={styles.RegisterText}>Kaydol</Text>
           </Pressable>
         </View>
 
@@ -161,7 +166,7 @@ const styles = StyleSheet.create({
     right: -40,
     bottom: 0,
   },
-     backButton:{
+   backButton:{
     zIndex:10,
     width:60,
     height:60,

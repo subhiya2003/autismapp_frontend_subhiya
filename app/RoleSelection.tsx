@@ -26,7 +26,7 @@ export default function RoleSelection() {
   <View style={styles.ButtonsContainer}>
       <Pressable
         style={styles.button}
-        onPress={() => router.push("/ParentTeacherRegister")}
+        onPress={() => router.push("/parent/ResponsiblePersonRegisterOrLogin")}
         accessibilityRole="button">
         <Image source={require('../assets/images/parentteacher.png')} style={styles.image} />
         <Text style={styles.buttonText}>Ebeveyn/Öğretmen</Text>
@@ -34,7 +34,7 @@ export default function RoleSelection() {
 
       <Pressable
         style={styles.button}
-        onPress={() => router.push("/IndividualRegisterOrLogin")}
+        onPress={() => router.push("/individual/IndividualRegisterOrLogin")}
         accessibilityRole="button"
       >
         <Image source={require('../assets/images/individual2.png')} style={styles.image}/>

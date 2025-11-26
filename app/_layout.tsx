@@ -23,14 +23,18 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="Splash" options={{ headerShown: false }} />
-        <Stack.Screen name="RoleSelection" options={{ headerShown: false }} />
-        <Stack.Screen name="IndividualFollowUp7" options={{ headerShown: false }} />
-            <Stack.Screen name="IndividualRegisterOrLogin" options={{ headerShown: false }} />
-        <Stack.Screen name="IndividualRegister" options={{ headerShown: false }} />
-        <Stack.Screen name="IndividualLogin" options={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Splash" />
+        <Stack.Screen name="RoleSelection" />
+        <Stack.Screen name="./individual/IndividualFollowUp" />
+        <Stack.Screen name="./individual/IndividualRegisterOrLogin" />
+        <Stack.Screen name="./individual/IndividualRegister" />
+        <Stack.Screen name="./individual/IndividualLogin" />
+        <Stack.Screen name="./parent/ResponsiblePersonRegisterOrLogin" />
+        <Stack.Screen name="./parent/ResponsiblePersonRegister" />
+        <Stack.Screen name="./parent/ResponsiblePersonLogin" />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="Profile" />
       </Stack>
 
       <StatusBar hidden={true} />
