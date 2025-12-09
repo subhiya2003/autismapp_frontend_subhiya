@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Icon } from 'react-native-paper';
+
 export default function RoleSelection() {
   const router = useRouter();
 
@@ -11,47 +12,53 @@ export default function RoleSelection() {
     <View style={styles.container}>
       <Icon source="chevron-left" size={24} color="#ffffffff" />
       <TopQuarterCircle style={styles.TopQuarterCircle} />
-         <Pressable
-      style={styles.backButton}
-      onPress={() => router.back()}
-      accessibilityLabel="Geri Dön"
-      accessibilityRole="button"
-    >
-      <Image
-        source={require('../assets/images/chevron_backward.png')}
-        style={styles.backIcon}
-        resizeMode="contain"
-      />
-    </Pressable>
-  <View style={styles.ButtonsContainer}>
+      
       <Pressable
-        style={styles.button}
-        onPress={() => router.push("/parent/ResponsiblePersonRegisterOrLogin")}
-        accessibilityRole="button">
-        <Image source={require('../assets/images/parentteacher.png')} style={styles.image} />
-        <Text style={styles.buttonText}>Ebeveyn/Öğretmen</Text>
-      </Pressable>
-
-      <Pressable
-        style={styles.button}
-        onPress={() => router.push("/individual/IndividualRegisterOrLogin")}
+        style={styles.backButton}
+        onPress={() => router.back()}
+        accessibilityLabel="Geri Dön"
         accessibilityRole="button"
       >
-        <Image source={require('../assets/images/individual2.png')} style={styles.image}/>
-        <Text style={[styles.buttonText, { paddingHorizontal: 50 }]}>Bireysel</Text>
+        <Image
+          source={require('../assets/images/chevron_backward.png')}
+          style={styles.backIcon}
+          resizeMode="contain"
+        />
       </Pressable>
 
-      <Pressable
-        style={styles.button}
-        onPress={() => router.push("/SupportedPersonRegister")}
-        accessibilityRole="button"
-      >
-          <Image source={require('../assets/images/Consulting.png')} style={styles.image}/>
-        <Text style={styles.buttonText}>Destek Gereksinimi Olan Birey</Text>
-      </Pressable>
+      <View style={styles.ButtonsContainer}>
+        {/* 1. Buton: Ebeveyn ve Öğretmen */}
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push("/parent/ResponsiblePersonRegisterOrLogin")}
+          accessibilityRole="button">
+          <Image source={require('../assets/images/parentteacher.png')} style={styles.image} />
+          <Text style={styles.buttonText}>Ebeveyn/Öğretmen</Text>
+        </Pressable>
 
-      <BottomQuarterCircle style={styles.BottomQuarterCircle} />
-    </View>
+        {/* 2. Buton: Bireysel (Bağımsız) */}
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push("/individual/IndividualRegisterOrLogin")}
+          accessibilityRole="button"
+        >
+          <Image source={require('../assets/images/individual2.png')} style={styles.image}/>
+          <Text style={[styles.buttonText, { paddingHorizontal: 50 }]}>Bireysel</Text>
+        </Pressable>
+
+        {/* 3. Buton: Destek Gereksinimi Olan Birey (Link Güncellendi) */}
+        <Pressable
+          style={styles.button}
+          // Yönlendirme yeni klasördeki sayfaya yapıldı (SupportRequiredIndividuals)
+          onPress={() => router.push("/SupportRequiredIndividuals/RegisterOrLogin")}
+          accessibilityRole="button"
+        >
+          <Image source={require('../assets/images/DestekGereksinimiOlanBirey2.png')} style={styles.image}/>
+          <Text style={styles.buttonText}>Destek Gereksinimi Olan Birey</Text>
+        </Pressable>
+
+        <BottomQuarterCircle style={styles.BottomQuarterCircle} />
+      </View>
     </View>
   );
 }
@@ -61,7 +68,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     left:-40,
     top:0
-
   },
   BottomQuarterCircle: {
     position: "absolute",
@@ -76,7 +82,6 @@ const styles = StyleSheet.create({
     position: "relative",
     width: "100%",
     height: "100%",
-
     paddingHorizontal: 20,
   },
   button: {
@@ -96,7 +101,6 @@ const styles = StyleSheet.create({
     marginLeft:10,
     marginTop:10,
   },
-
   buttonText: {
     fontSize: 20,
     color: "#2F3C7E",
@@ -104,13 +108,10 @@ const styles = StyleSheet.create({
     fontWeight:'800',
     marginTop:50,
     marginRight:10,
-  
-    flexShrink: 1,     // uzun metnin sığması için küçülmeyi sağlar
-    flexWrap: 'wrap',  // metnin alt satıra geçmesini sağlar
-    maxWidth: 200,     // gerektiğinde ayarla (buton genişliğine göre)
+    flexShrink: 1, 
+    flexWrap: 'wrap', 
+    maxWidth: 200, 
     alignSelf: 'flex-start'
-
-
   },
   backButton:{
     zIndex:10,
@@ -124,6 +125,4 @@ const styles = StyleSheet.create({
     width:'100%',
     height:'100%'
   }
-
 });
-
